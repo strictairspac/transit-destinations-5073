@@ -34,6 +34,7 @@ def parser():
     changes.add_argument("--after", type=int, default=0)
     changes.add_argument("--ceiling", type=int)
     changes.add_argument("--limit", type=int, default=25)
+    changes.add_argument("--generation", type=int, help="Pin every page to the edition named by the sign-off")
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")

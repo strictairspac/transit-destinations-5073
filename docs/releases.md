@@ -3,6 +3,10 @@
 导入采用按记录单调递增的序列号。同序列重放只允许内容完全相同。撤回使用 withdrawn=true。
 把一页的 ceiling 和返回的 after 带到下一页，可以稳定遍历一次相同的草稿输入区间。
 
+逐站标记按名单而不是按输入先后判定。某站只有在签单所指的发布实际包含该变更所产出的版本时才算已启用；
+被撤回的站在发布中已经消失时也算已处理。回滚沿用目标版本的成员范围，因此回滚后未进入名单的站仍标待核。
+传入 generation 可把每一页固定在同一版次：翻页中途名单切换、或断线后原游标重读，都仍指向签单所认的那一版。
+
 线上返回 generation、revision 和 snapshot，可复核实际使用的发布、策略和文档快照。
 预览在同一事务上读取草稿输入和策略。发布可以比较 expected_high_water、expected_checksum 或 expected_preview_checksum。
 同时指定 examples 和 require_match=true 时，发布要求每条业务样例命中预期首条结果。

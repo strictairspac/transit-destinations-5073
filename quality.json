@@ -52,6 +52,9 @@
         "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes",
         "tests/test_deltas.py::DeltaTests.test_page_exposes_sequences_and_tombstones",
         "tests/test_deltas.py::DeltaTests.test_draft_ahead_is_reset_after_publish",
+        "tests/test_deltas.py::DeltaTests.test_rollback_marks_stations_by_the_release_roster_not_the_input_high_water",
+        "tests/test_deltas.py::DeltaTests.test_pages_keep_the_edition_named_by_the_slip_across_a_roster_switch",
+        "tests/test_deltas.py::DeltaTests.test_disconnected_retry_repeats_the_page_without_duplication_or_omission",
         "tests/test_deltas.py::DeltaTests.test_bad_cursor_and_limit_fail_structurally",
         "tests/test_deltas.py::DeltaTests.test_viewer_cannot_read_draft_metadata",
         "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target"
@@ -155,6 +158,18 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "回滚把输入水位当作名单，未上车的临时站被误标已启用",
+      "test": "tests/test_deltas.py::DeltaTests.test_rollback_marks_stations_by_the_release_roster_not_the_input_high_water"
+    },
+    {
+      "risk": "翻页中途名单切换导致同一签单前后页认不同版次",
+      "test": "tests/test_deltas.py::DeltaTests.test_pages_keep_the_edition_named_by_the_slip_across_a_roster_switch"
+    },
+    {
+      "risk": "断线重试重复列站或遗漏本次登记的站",
+      "test": "tests/test_deltas.py::DeltaTests.test_disconnected_retry_repeats_the_page_without_duplication_or_omission"
     }
   ]
 }
